@@ -25,6 +25,7 @@ func main() {
 		cmds: map[string](func(*state, command) error){
 			"login":    handlerLogin,
 			"register": handlerRegister,
+			"reset":    handlerDelete,
 		},
 	}
 
