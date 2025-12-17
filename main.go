@@ -1,10 +1,13 @@
 package main
 
 import (
+	"database/sql"
 	"log"
 	"os"
 
+	_ "github.com/lib/pq"
 	config "github.com/vishwakarmad1999/gator/internal/config"
+	"github.com/vishwakarmad1999/gator/internal/database"
 )
 
 func main() {
@@ -20,7 +23,8 @@ func main() {
 
 	c := commands{
 		cmds: map[string](func(*state, command) error){
-			"login": handlerLogin,
+			"login":    handlerLogin,
+			"register": handlerRegister,
 		},
 	}
 
@@ -33,6 +37,14 @@ func main() {
 		name: args[1],
 		args: args[2:],
 	}
+
+	db, err := sql.Open("postgres", config.DBUrl)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	dbQueries := database.New(db)
+	s.db = dbQueries
 
 	err = c.run(&s, cmd)
 	if err != nil {
