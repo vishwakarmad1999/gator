@@ -1,55 +1,11 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"os"
 
 	config "github.com/vishwakarmad1999/gator/internal/config"
 )
-
-type state struct {
-	config *config.Config
-}
-
-type command struct {
-	name string
-	args []string
-}
-
-type commands struct {
-	cmds map[string](func(*state, command) error)
-}
-
-func (c *commands) run(s *state, cmd command) error {
-	if len(cmd.args) == 0 {
-		return fmt.Errorf("username is required")
-	}
-
-	s.config.SetUser(cmd.args[0])
-
-	return nil
-}
-
-func (c *commands) register(name string, f func(s *state, cmd command) error) {
-	// todo
-}
-
-func handlerLogin(s *state, cmd command) error {
-	if len(cmd.args) == 0 {
-		return fmt.Errorf("not enough arguments to the login command")
-	}
-
-	username := cmd.args[0]
-	err := s.config.SetUser(username)
-	if err != nil {
-		return fmt.Errorf("error setting username %w", err)
-	}
-
-	fmt.Printf("username has been set to \"%v\"\n", username)
-
-	return nil
-}
 
 func main() {
 	s := state{
