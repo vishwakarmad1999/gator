@@ -57,16 +57,18 @@ func (q *Queries) DeleteUsers(ctx context.Context) error {
 }
 
 const getUserByName = `-- name: GetUserByName :one
-SELECT FROM users WHERE name = $1
+SELECT id, created_at, updated_at, name FROM users WHERE name = $1
 `
 
-type GetUserByNameRow struct {
-}
-
-func (q *Queries) GetUserByName(ctx context.Context, name string) (GetUserByNameRow, error) {
+func (q *Queries) GetUserByName(ctx context.Context, name string) (User, error) {
 	row := q.db.QueryRowContext(ctx, getUserByName, name)
-	var i GetUserByNameRow
-	err := row.Scan()
+	var i User
+	err := row.Scan(
+		&i.ID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Name,
+	)
 	return i, err
 }
 

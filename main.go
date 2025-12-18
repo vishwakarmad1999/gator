@@ -28,6 +28,7 @@ func main() {
 			"reset":    handlerDelete,
 			"users":    handlerUsers,
 			"agg":      handlerAgg,
+			"addfeed":  handlerAddfeed,
 		},
 	}
 
