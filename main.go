@@ -29,6 +29,7 @@ func main() {
 			"users":    handlerUsers,
 			"agg":      handlerAgg,
 			"addfeed":  handlerAddfeed,
+			"feeds":    handlerFeeds,
 		},
 	}
 
@@ -40,6 +41,10 @@ func main() {
 	cmd := command{
 		name: args[1],
 		args: args[2:],
+	}
+
+	if _, ok := c.cmds[cmd.name]; !ok {
+		log.Fatalf("%v command not found in the list", cmd.name)
 	}
 
 	db, err := sql.Open("postgres", config.DBUrl)
