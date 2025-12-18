@@ -32,6 +32,17 @@ func handlerAddfeed(s *state, cmd command) error {
 		return fmt.Errorf("error creating feed %w", err)
 	}
 
+	_, err = s.db.CreateFeedFollow(context.Background(), database.CreateFeedFollowParams{
+		ID:        uuid.New(),
+		CreatedAt: time.Now(),
+		UpdatedAt: time.Now(),
+		FeedID:    uuid.NullUUID{UUID: feed.ID, Valid: true},
+		UserID:    uuid.NullUUID{UUID: currentUser.ID, Valid: true},
+	})
+	if err != nil {
+		return fmt.Errorf("error creating feed follow record for current user %w", err)
+	}
+
 	fmt.Println(feed)
 
 	return nil
