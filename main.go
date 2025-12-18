@@ -27,6 +27,7 @@ func main() {
 			"register": handlerRegister,
 			"reset":    handlerDelete,
 			"users":    handlerUsers,
+			"agg":      handlerAgg,
 		},
 	}
 
