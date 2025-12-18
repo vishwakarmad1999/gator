@@ -23,14 +23,15 @@ func main() {
 
 	c := commands{
 		cmds: map[string](func(*state, command) error){
-			"login":    handlerLogin,
-			"register": handlerRegister,
-			"reset":    handlerDelete,
-			"users":    handlerUsers,
-			"agg":      handlerAgg,
-			"addfeed":  handlerAddfeed,
-			"feeds":    handlerFeeds,
-			"follow":   handlerFollow,
+			"login":     handlerLogin,
+			"register":  handlerRegister,
+			"reset":     handlerDelete,
+			"users":     handlerUsers,
+			"agg":       handlerAgg,
+			"addfeed":   handlerAddfeed,
+			"feeds":     handlerFeeds,
+			"follow":    handlerFollow,
+			"following": handlerFollowing,
 		},
 	}
 
