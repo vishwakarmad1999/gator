@@ -30,6 +30,7 @@ func main() {
 			"agg":      handlerAgg,
 			"addfeed":  handlerAddfeed,
 			"feeds":    handlerFeeds,
+			"follow":   handlerFollow,
 		},
 	}
 
