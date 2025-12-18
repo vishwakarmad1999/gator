@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	"log"
 	"os"
@@ -9,6 +10,17 @@ import (
 	config "github.com/vishwakarmad1999/gator/internal/config"
 	"github.com/vishwakarmad1999/gator/internal/database"
 )
+
+func middlewareLoggedIn(handler func(s *state, cmd command, user database.User) error) func(*state, command) error {
+	return func(s *state, cmd command) error {
+		user, err := s.db.GetUserByName(context.Background(), s.config.CurrentUsername)
+		if err != nil {
+			return err
+		}
+
+		return handler(s, cmd, user)
+	}
+}
 
 func main() {
 	s := state{
@@ -22,18 +34,18 @@ func main() {
 	s.config = &config
 
 	c := commands{
-		cmds: map[string](func(*state, command) error){
-			"login":     handlerLogin,
-			"register":  handlerRegister,
-			"reset":     handlerDelete,
-			"users":     handlerUsers,
-			"agg":       handlerAgg,
-			"addfeed":   handlerAddfeed,
-			"feeds":     handlerFeeds,
-			"follow":    handlerFollow,
-			"following": handlerFollowing,
-		},
+		cmds: map[string]func(*state, command) error{},
 	}
+
+	c.register("login", handlerLogin)
+	c.register("register", handlerRegister)
+	c.register("reset", handlerDelete)
+	c.register("users", handlerUsers)
+	c.register("agg", handlerAgg)
+	c.register("addfeed", middlewareLoggedIn(handlerAddfeed))
+	c.register("feeds", handlerFeeds)
+	c.register("follow", middlewareLoggedIn(handlerFollow))
+	c.register("following", middlewareLoggedIn(handlerFollowing))
 
 	args := os.Args
 	if len(args) < 2 {
